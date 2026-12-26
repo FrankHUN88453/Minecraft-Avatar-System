@@ -23,7 +23,7 @@
 
 ## インストール
 
-1. MODのjarを `mods` フォルダに入れます。[Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) を確認し、まだ無い場合は下の手順でビルドしてください。
+1. [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) からMODのjarをダウンロードし、`mods` フォルダに入れます。
 2. ゲームを一度起動すると、`mods` の隣に `avatars` フォルダができます。
 3. アバターの `.unitypackage` を入れてゲームを再起動するか、メニューの **更新** を押します。読み込みは初回のみ約1分です。
 4. **O** を押してアバターを選び、**着る** を押します。

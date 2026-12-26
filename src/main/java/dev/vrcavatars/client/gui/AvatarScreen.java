@@ -213,7 +213,9 @@ public final class AvatarScreen extends Screen {
         ClientSettings s = VrcClient.settings();
         right.rows.add(RowList.title(Text.of("vrcavatars.setting.avatar")));
         if (!hash.isEmpty()) {
-            right.rows.add(RowList.slider(Text.of("vrcavatars.setting.size"), 0.3f, 3f, () -> values().getOrDefault(PlayerAvatar.SIZE, 1f), v -> set(PlayerAvatar.SIZE, (float) v)));
+            // in VR the height in centimetres counts and this size does nothing: moving it there would only show after leaving VR
+            if (dev.vrcavatars.client.vr.VrMode.running()) right.rows.add(VrScreen.heightRow(""));
+            else right.rows.add(RowList.slider(() -> Text.of("vrcavatars.setting.size") + String.format(java.util.Locale.ROOT, ": %.2f\u00d7", values().getOrDefault(PlayerAvatar.SIZE, 1f)), 0.3f, 3f, () -> values().getOrDefault(PlayerAvatar.SIZE, 1f), v -> set(PlayerAvatar.SIZE, PlayerAvatar.nearNormal((float) v))));
             right.rows.add(RowList.toggle(Text.of("vrcavatars.setting.armor"), () -> values().getOrDefault(PlayerAvatar.ARMOR, 0f) > 0.5f, () -> set(PlayerAvatar.ARMOR, values().getOrDefault(PlayerAvatar.ARMOR, 0f) > 0.5f ? 0 : 1)));
         }
         right.rows.add(RowList.slider(Text.of("vrcavatars.setting.light"), 0, 15, () -> s.avatarLight, v -> s.avatarLight = (float) v));

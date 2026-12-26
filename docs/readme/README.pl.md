@@ -23,7 +23,7 @@ Mod do Minecrafta (1.20.1, Forge), dzięki któremu grasz jako własny awatar z 
 
 ## Instalacja
 
-1. Włóż plik jar moda do folderu `mods`. Zajrzyj do [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases); jeśli jeszcze go tam nie ma, zbuduj go według opisu poniżej.
+1. Pobierz plik jar moda z [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) i włóż go do folderu `mods`.
 2. Uruchom grę raz. Obok `mods` pojawi się folder `avatars`.
 3. Włóż tam `.unitypackage` swojego awatara i uruchom grę ponownie lub naciśnij **Odśwież** w menu. Odczyt trwa około minuty, tylko raz.
 4. Naciśnij **O**, wybierz awatar i **Załóż**.

@@ -50,7 +50,6 @@ vrcavatars.share.text|The converted model is sent encrypted to the server and to
 vrcavatars.radial.title|Radial menu|Körmenü|Radialmenü|Menú radial|Menu radial|Menu radiale|Menu kołowe|Menu radial|Круговое меню|ラジアルメニュー|轮盘菜单
 vrcavatars.radial.more|More|Tovább|Mehr|Más|Plus|Altro|Więcej|Mais|Ещё|次へ|更多
 vrcavatars.radial.back|Back|Vissza|Zurück|Atrás|Retour|Indietro|Wstecz|Voltar|Назад|戻る|返回
-vrcavatars.radial.close|Close|Bezárás|Schließen|Cerrar|Fermer|Chiudi|Zamknij|Fechar|Закрыть|閉じる|关闭
 vrcavatars.radial.hint|Right click: back|Jobb klikk: vissza|Rechtsklick: zurück|Clic derecho: atrás|Clic droit : retour|Clic destro: indietro|Prawy przycisk: wstecz|Botão direito: voltar|Правая кнопка: назад|右クリック：戻る|右键：返回
 vrcavatars.title.reading|Reading avatar: %s (%s%%)|Avatár beolvasása: %s (%s%%)|Avatar wird gelesen: %s (%s%%)|Leyendo avatar: %s (%s%%)|Lecture de l'avatar : %s (%s%%)|Lettura avatar: %s (%s%%)|Odczyt awatara: %s (%s%%)|Lendo avatar: %s (%s%%)|Чтение аватара: %s (%s%%)|アバターを読み込み中：%s（%s%%）|正在读取形象：%s（%s%%）
 vrcavatars.editor.open|Open picture…|Kép megnyitása…|Bild öffnen…|Abrir imagen…|Ouvrir une image…|Apri immagine…|Otwórz obraz…|Abrir imagem…|Открыть картинку…|画像を開く…|打开图片…

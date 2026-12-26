@@ -143,6 +143,9 @@ public final class ArmHotbar {
             ps.popPose();
         }
         buffers.endBatch();
+        // drawing the items switches this off, and what follows would shine through everything in front of the arm
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
         RenderSystem.setShaderLights(world[0], world[1]);
         RenderSystem.disableCull();
         for (int i = 0; i < 9; i++) {

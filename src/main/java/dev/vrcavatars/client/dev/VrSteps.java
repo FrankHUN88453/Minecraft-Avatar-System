@@ -45,6 +45,8 @@ final class VrSteps {
             VrMode.simulatedHand(true, 0.02f, 1.38f, -0.34f, new Quaternionf().rotationY((float) Math.toRadians(-75)));
             VrMode.simulatedHand(false, 0.38f, 1.5f, -0.3f, new Quaternionf().rotationX(0.6f));
         });
+        // a particle as large as half a block between the eyes and the arm: nothing on the arm may show through it
+        step.add("vr_hidden", 10, () -> cmd.run("execute at @s run particle minecraft:block_marker minecraft:stone ~0 ~1.6 ~-0.2 0 0 0 0 1 force"));
         step.add("vr_night_inventory", 60, () -> {
             cmd.run("time set 18000");
             cmd.run("gamemode survival");
@@ -79,6 +81,12 @@ final class VrSteps {
             VrcAvatars.LOG.info("SELFTEST vr survival: health {} food {} level {} armour {}", mc.player.getHealth(), mc.player.getFoodData().getFoodLevel(), mc.player.experienceLevel, mc.player.getArmorValue());
             cmd.run("gamemode creative");
         });
+        step.add("vr_settings", 30, () -> {
+            var a = new dev.vrcavatars.client.gui.AvatarScreen(null);
+            mc.setScreen(a);
+            a.demoSettings(0);
+        });
+        step.add("vr_settings_done", 5, () -> mc.setScreen(null));
         step.add("vr_bigger", 50, () -> {
             state("own height " + VrMode.ownHeight());
             VrMode.height(220);

@@ -23,7 +23,7 @@
 
 ## 安装
 
-1. 把模组 jar 放入 `mods` 文件夹。请查看 [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases)；如果还没有，请按下文自行构建。
+1. 从 [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) 下载模组 jar，放入 `mods` 文件夹。
 2. 启动一次游戏，`mods` 旁会出现 `avatars` 文件夹。
 3. 把形象的 `.unitypackage` 放进去并重启游戏，或在菜单中点击 **刷新**。读取约需一分钟，仅一次。
 4. 按 **O**，选择形象，然后点击 **使用**。

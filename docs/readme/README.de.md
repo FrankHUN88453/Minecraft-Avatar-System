@@ -23,7 +23,7 @@ Eine Minecraft-Mod (1.20.1, Forge), mit der du als dein eigener VRChat-Avatar sp
 
 ## Installation
 
-1. Lege die Jar der Mod in den Ordner `mods`. Schau unter [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases); gibt es dort noch keine, baue sie wie unten beschrieben.
+1. Lade die Jar der Mod unter [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) herunter und lege sie in den Ordner `mods`.
 2. Starte das Spiel einmal. Neben `mods` erscheint der Ordner `avatars`.
 3. Lege die `.unitypackage` deines Avatars hinein und starte neu oder drücke im Menü **Aktualisieren**. Das Einlesen dauert einmalig etwa eine Minute.
 4. Drücke **O**, wähle den Avatar und dann **Anziehen**.

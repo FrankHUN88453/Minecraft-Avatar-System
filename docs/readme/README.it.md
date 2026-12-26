@@ -23,7 +23,7 @@ Una mod per Minecraft (1.20.1, Forge) per giocare con il tuo avatar VRChat. Mett
 
 ## Installazione
 
-1. Metti il jar della mod nella cartella `mods`. Guarda in [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases); se non c'è ancora, compilalo come spiegato sotto.
+1. Scarica il jar della mod da [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) e mettilo nella cartella `mods`.
 2. Avvia il gioco una volta. Accanto a `mods` compare la cartella `avatars`.
 3. Mettici il `.unitypackage` del tuo avatar e riavvia il gioco, oppure premi **Aggiorna** nel menu. La lettura richiede circa un minuto, una sola volta.
 4. Premi **O**, scegli l'avatar e premi **Indossa**.

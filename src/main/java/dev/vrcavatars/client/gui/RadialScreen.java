@@ -170,14 +170,19 @@ public final class RadialScreen extends Screen {
             if (pic && lines.size() > 1) g.drawCenteredString(font, Text.fit(font, s, Math.max(30, text)), x, top, 0xffffffff);
             else for (int k = 0; k < rows; k++) g.drawCenteredString(font, lines.get(k), x, top + k * 10, 0xffffffff);
         }
-        g.drawCenteredString(font, Text.of(stack.size() > 1 ? "vrcavatars.radial.back" : "vrcavatars.radial.close"), (int) cx, (int) cy - 4, 0xffd0d8e0);
+        if (stack.size() > 1) g.drawCenteredString(font, Text.of("vrcavatars.radial.back"), (int) cx, (int) cy - 4, 0xffd0d8e0);
+        else {
+            // the name of the mod, the same in every language
+            g.drawCenteredString(font, "Avatar", (int) cx, (int) cy - 10, 0xffd0d8e0);
+            g.drawCenteredString(font, "System", (int) cx, (int) cy + 1, 0xffd0d8e0);
+        }
         String title = hot >= 0 && items.get(hot) != null ? full(items.get(hot)) : l.title;
         if (!title.isEmpty()) g.drawCenteredString(font, title, (int) cx, (int) (cy - r1) - 16, 0xffffffff);
         hint(g, cy + r1);
     }
 
     private void hint(GuiGraphics g, float y) {
-        g.drawCenteredString(font, Text.of("vrcavatars.radial.hint"), width / 2, (int) y + 8, 0xff9aa6b2);
+        if (stack.size() > 1) g.drawCenteredString(font, Text.of("vrcavatars.radial.hint"), width / 2, (int) y + 8, 0xff9aa6b2);
     }
 
     private String full(RadialMenu e) {

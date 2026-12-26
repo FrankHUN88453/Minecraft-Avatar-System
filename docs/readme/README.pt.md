@@ -23,7 +23,7 @@ Um mod de Minecraft (1.20.1, Forge) para jogar com o seu próprio avatar do VRCh
 
 ## Instalação
 
-1. Coloque o jar do mod na pasta `mods`. Veja em [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases); se ainda não houver, compile como descrito abaixo.
+1. Baixe o jar do mod em [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) e coloque-o na pasta `mods`.
 2. Inicie o jogo uma vez. A pasta `avatars` aparece ao lado de `mods`.
 3. Coloque nela o `.unitypackage` do seu avatar e reinicie o jogo, ou clique em **Atualizar** no menu. A leitura leva cerca de um minuto, uma única vez.
 4. Pressione **O**, escolha o avatar e clique em **Usar**.

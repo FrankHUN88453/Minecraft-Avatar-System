@@ -47,7 +47,7 @@ public final class VrScreen extends Screen {
         if (s.vrSitting) list.rows.add(RowList.button(() -> "\u21bb " + Text.of("vrcavatars.vr.recentre"), () -> false, b -> VrMode.sit(true)));
         list.rows.add(RowList.toggle(Text.of("vrcavatars.vr.controllers"), () -> s.vrControllers, () -> s.vrControllers = !s.vrControllers));
         list.rows.add(RowList.toggle(Text.of("vrcavatars.vr.trigger"), () -> s.vrTrigger, () -> s.vrTrigger = !s.vrTrigger));
-        list.rows.add(RowList.slider(() -> Text.of("vrcavatars.vr.height") + ": " + VrMode.height() + " cm", 150, 220, VrMode::height, v -> VrMode.height((int) Math.round(v))));
+        list.rows.add(heightRow(Text.of("vrcavatars.vr.height") + ": "));
         list.rows.add(RowList.button(() -> (VrMode.height() == VrMode.ownHeight() ? "\u2714 " : "\u21bb ") + net.minecraft.client.resources.language.I18n.get("vrcavatars.vr.own", VrMode.ownHeight()), () -> false, b -> VrMode.height(VrMode.ownHeight())));
         list.rows.add(RowList.slider(Text.of("vrcavatars.vr.items"), 0.2f, 1, () -> s.vrItemSize, v -> s.vrItemSize = (float) v));
         list.rows.add(RowList.title(Text.of("vrcavatars.vr.arm")));
@@ -107,5 +107,9 @@ public final class VrScreen extends Screen {
     @Override
     public void removed() {
         VrcClient.save();
+    }
+
+    static RowList.Row heightRow(String label) {
+        return RowList.slider(() -> label + VrMode.height() + " cm", 150, 220, VrMode::height, v -> VrMode.height((int) Math.round(v)));
     }
 }

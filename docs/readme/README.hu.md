@@ -23,7 +23,7 @@ Minecraft mod (1.20.1, Forge), amellyel a saját VRChat avatároddal játszhatsz
 
 ## Telepítés
 
-1. Tedd a mod jar fájlját a `mods` mappába. Nézd meg a [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) oldalt; ha még nincs ott, fordítsd le a lentiek szerint.
+1. Töltsd le a mod jar fájlját a [Releases](https://github.com/FrankHUN88453/Minecraft-Avatar-System/releases) oldalról, és tedd a `mods` mappába.
 2. Indítsd el egyszer a játékot. A `mods` mellett megjelenik az `avatars` mappa.
 3. Tedd bele az avatárod `.unitypackage` fájlját, és indítsd újra a játékot, vagy nyomd meg a menüben a **Frissítés** gombot. Egy csomag beolvasása egyszer kb. egy perc.
 4. Nyomd meg az **O** gombot, válaszd ki az avatárt, majd **Felvétel**.

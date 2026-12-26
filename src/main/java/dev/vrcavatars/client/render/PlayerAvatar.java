@@ -100,6 +100,11 @@ public final class PlayerAvatar {
         return values;
     }
 
+    /** Makes the normal size easy to hit on the slider. */
+    public static float nearNormal(float size) {
+        return Math.abs(size - 1) < 0.06f ? 1 : size;
+    }
+
     public float scale() {
         if (vrScale > 0) return vrScale;
         // a little above the vanilla eye level: animal heads and ears otherwise make the body look small
