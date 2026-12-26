@@ -1,0 +1,12 @@
+build/
+.gradle/
+run/
+run-*/
+libs/
+docs/superpowers/
+.idea/
+*.iml
+*.unitypackage
+*.vav
+*.key
+*.log

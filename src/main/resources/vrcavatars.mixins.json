@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.vrcavatars.mixin",
+  "plugin": "dev.vrcavatars.mixin.OnlyWithVivecraft",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["VrActionsMixin", "VrItemSizeMixin", "VrMenuHandMixin", "VrMenuLightMixin"],
+  "injectors": {"defaultRequire": 0}
+}
