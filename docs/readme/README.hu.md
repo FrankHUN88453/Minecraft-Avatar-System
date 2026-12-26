@@ -1,5 +1,7 @@
 # Minecraft - Avatar System
 
+![Minecraft - Avatar System](../images/title.jpg)
+
 [English](../../README.md) · **Magyar** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [简体中文](README.zh.md)
 
 Minecraft mod (1.20.1, Forge), amellyel a saját VRChat avatároddal játszhatsz. Tedd az avatár Unity csomagját egy mappába, mint egy shader packot, és vedd fel.
@@ -14,6 +16,12 @@ Minecraft mod (1.20.1, Forge), amellyel a saját VRChat avatároddal játszhatsz
 - **Tükrök**: tükörlap és falitükör, tükör a tükörben is.
 - **VR** (nem kötelező, Vivecrafttal): a fej, a karok és az ujjak követnek, a hotbar a bal karodon van, és ezt mások is látják.
 - **11 nyelv**, a játék nyelvét követi.
+
+## A körmenü
+
+Tartsd nyomva az **R** gombot az avatár saját körmenüjéhez. Azokat a menüket mutatja, amelyeket az avatár magával hoz, itt a ruhákat, kiegészítőket, a testet és a színeket, mellettük az avatárjaidat és az alaphelyzetet.
+
+![A körmenü](../images/radial-menu.jpg)
 
 ## Követelmények
 

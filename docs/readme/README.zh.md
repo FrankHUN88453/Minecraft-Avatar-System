@@ -1,5 +1,7 @@
 # Minecraft - Avatar System
 
+![Minecraft - Avatar System](../images/title.jpg)
+
 [English](../../README.md) · [Magyar](README.hu.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · **简体中文**
 
 一个 Minecraft 模组（1.20.1，Forge），让你用自己的 VRChat 虚拟形象游玩。像光影包一样把形象的 Unity 包放进文件夹，然后穿上即可。
@@ -14,6 +16,12 @@
 - **镜子**：镜面板和挂墙镜，支持镜中镜。
 - **VR**（可选，需要 Vivecraft）：头、手臂和手指跟随你的动作，快捷栏在左臂上，其他人也能看到。
 - **11 种语言**，跟随游戏语言。
+
+## 轮盘菜单
+
+按住 **R** 打开形象自带的轮盘菜单。其中显示形象附带的菜单（此处为服装、配饰、身体和颜色），以及你的形象列表和重置。
+
+![轮盘菜单](../images/radial-menu.jpg)
 
 ## 需求
 

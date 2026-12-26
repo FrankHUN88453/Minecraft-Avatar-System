@@ -1,5 +1,7 @@
 # Minecraft - Avatar System
 
+![Minecraft - Avatar System](../images/title.jpg)
+
 [English](../../README.md) · [Magyar](README.hu.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [简体中文](README.zh.md)
 
 Un mod de Minecraft (1.20.1, Forge) para jugar con tu propio avatar de VRChat. Pon el paquete de Unity del avatar en una carpeta, como un shader pack, y úsalo.
@@ -14,6 +16,12 @@ Un mod de Minecraft (1.20.1, Forge) para jugar con tu propio avatar de VRChat. P
 - **Espejos**: panel de espejo y espejo de pared, también espejo en espejo.
 - **VR** (opcional, con Vivecraft): cabeza, brazos y dedos te siguen, la barra rápida está en tu brazo izquierdo y los demás también lo ven.
 - **11 idiomas**, según el idioma del juego.
+
+## El menú radial
+
+Mantén pulsada **R** para abrir el menú radial propio del avatar. Muestra los menús que trae el avatar, aquí ropa, accesorios, cuerpo y colores, junto con tus avatares y el restablecimiento.
+
+![El menú radial](../images/radial-menu.jpg)
 
 ## Requisitos
 

@@ -1,5 +1,7 @@
 # Minecraft - Avatar System
 
+![Minecraft - Avatar System](../images/title.jpg)
+
 [English](../../README.md) · [Magyar](README.hu.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · **日本語** · [简体中文](README.zh.md)
 
 自分のVRChatアバターで遊べるMinecraft MOD（1.20.1、Forge）です。アバターのUnityパッケージをシェーダーパックのようにフォルダへ入れて、着るだけです。
@@ -14,6 +16,12 @@
 - **鏡**：鏡板と壁掛け鏡。合わせ鏡にも対応。
 - **VR**（任意、Vivecraftが必要）：頭・腕・指が動きに追従し、ホットバーは左腕に表示。他の人にも見えます。
 - **11言語**対応。ゲームの言語に従います。
+
+## ラジアルメニュー
+
+**R** を長押しすると、アバター自身のラジアルメニューが開きます。アバターに付属するメニュー（この例では服、アクセサリー、体、色）のほか、アバター一覧とリセットも表示されます。
+
+![ラジアルメニュー](../images/radial-menu.jpg)
 
 ## 必要なもの
 

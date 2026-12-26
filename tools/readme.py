@@ -120,18 +120,35 @@ T = {
  b=('自行构建', ['安装 Java 17 并运行 `./gradlew build`（Windows：`gradlew build`）。jar 位于 `build/libs`。', '如果 `VRCAVATARS_TEST_DIR` 没有指向存放包的文件夹，真实形象的测试会被跳过。']),
  g=('法律信息', ['目前保留所有权利：你可以阅读代码并为自己构建；分发修改版之前请先询问。', '粉丝项目，与 VRChat、Mojang、Microsoft 或 Vivecraft 无关。不包含任何形象。'])),
 }
+# heading and text beside the picture of the radial menu
+RING = {
+    'en': ('The radial menu', 'Hold **R** to open the avatar\'s own radial menu. It shows the menus the avatar brings along, here clothing, accessories, body and colours, together with your avatars and a reset.'),
+    'hu': ('A körmenü', 'Tartsd nyomva az **R** gombot az avatár saját körmenüjéhez. Azokat a menüket mutatja, amelyeket az avatár magával hoz, itt a ruhákat, kiegészítőket, a testet és a színeket, mellettük az avatárjaidat és az alaphelyzetet.'),
+    'de': ('Das Radialmenü', 'Halte **R** gedrückt, um das eigene Radialmenü des Avatars zu öffnen. Es zeigt die Menüs, die der Avatar mitbringt, hier Kleidung, Zubehör, Körper und Farben, dazu deine Avatare und das Zurücksetzen.'),
+    'es': ('El menú radial', 'Mantén pulsada **R** para abrir el menú radial propio del avatar. Muestra los menús que trae el avatar, aquí ropa, accesorios, cuerpo y colores, junto con tus avatares y el restablecimiento.'),
+    'fr': ('Le menu radial', 'Maintenez **R** pour ouvrir le menu radial propre à l\'avatar. Il montre les menus fournis avec l\'avatar, ici vêtements, accessoires, corps et couleurs, ainsi que vos avatars et la réinitialisation.'),
+    'it': ('Il menu radiale', 'Tieni premuto **R** per aprire il menu radiale dell\'avatar. Mostra i menu inclusi nell\'avatar, qui vestiti, accessori, corpo e colori, insieme ai tuoi avatar e al ripristino.'),
+    'pl': ('Menu kołowe', 'Przytrzymaj **R**, aby otworzyć własne menu kołowe awatara. Pokazuje menu dołączone do awatara, tutaj ubrania, dodatki, ciało i kolory, a także twoje awatary i przywracanie ustawień.'),
+    'pt': ('O menu radial', 'Segure **R** para abrir o menu radial do próprio avatar. Ele mostra os menus que vêm com o avatar, aqui roupas, acessórios, corpo e cores, além dos seus avatares e da redefinição.'),
+    'ru': ('Круговое меню', 'Удерживайте **R**, чтобы открыть собственное круговое меню аватара. В нём показаны меню самого аватара, здесь одежда, аксессуары, тело и цвета, а также ваши аватары и сброс.'),
+    'ja': ('ラジアルメニュー', '**R** を長押しすると、アバター自身のラジアルメニューが開きます。アバターに付属するメニュー（この例では服、アクセサリー、体、色）のほか、アバター一覧とリセットも表示されます。'),
+    'zh': ('轮盘菜单', '按住 **R** 打开形象自带的轮盘菜单。其中显示形象附带的菜单（此处为服装、配饰、身体和颜色），以及你的形象列表和重置。'),
+}
 for lang, t in T.items():
     main = lang == 'en'
     def link(l):
         if l == lang: return f'**{NAMES[l]}**'
         path = ('README.md' if main else '../../README.md') if l == 'en' else ('docs/readme/' if main else '') + f'README.{l}.md'
         return f'[{NAMES[l]}]({path})'
-    out = ['# Minecraft - Avatar System', '', ' · '.join(link(l) for l in NAMES), '', t['intro'], '']
+    pictures = ('' if main else '../') + ('docs/images/' if main else 'images/')
+    out = ['# Minecraft - Avatar System', '', f'![Minecraft - Avatar System]({pictures}title.jpg)', '', ' · '.join(link(l) for l in NAMES), '', t['intro'], '']
     def head(k):
         out.extend(['## ' + t[k][0], ''])
         return t[k][1]
     assert [len(t[k][1]) for k in 'fricmhlbg'] == [8, 3, 4, 3, 4, 4, 4, 2, 2], lang
-    for k in 'fr': out.extend(['- ' + x for x in head(k)] + [''])
+    out.extend(['- ' + x for x in head('f')] + [''])
+    out.extend(['## ' + RING[lang][0], '', RING[lang][1], '', f'![{RING[lang][0]}]({pictures}radial-menu.jpg)', ''])
+    out.extend(['- ' + x for x in head('r')] + [''])
     out.extend([f'{i + 1}. {x}' for i, x in enumerate(head('i'))] + [''])
     out.extend([f'- **{k}**: {x}' for k, x in zip(KEYS, head('c'))] + [''])
     out.extend(['- ' + x for x in head('m')] + [''])

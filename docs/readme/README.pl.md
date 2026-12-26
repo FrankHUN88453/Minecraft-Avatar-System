@@ -1,5 +1,7 @@
 # Minecraft - Avatar System
 
+![Minecraft - Avatar System](../images/title.jpg)
+
 [English](../../README.md) · [Magyar](README.hu.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Polski** · [Português](README.pt.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [简体中文](README.zh.md)
 
 Mod do Minecrafta (1.20.1, Forge), dzięki któremu grasz jako własny awatar z VRChat. Włóż paczkę Unity awatara do folderu, jak shader pack, i załóż go.
@@ -14,6 +16,12 @@ Mod do Minecrafta (1.20.1, Forge), dzięki któremu grasz jako własny awatar z 
 - **Lustra**: szyba lustrzana i lustro ścienne, także lustro w lustrze.
 - **VR** (opcjonalnie, z Vivecraft): głowa, ręce i palce podążają za tobą, pasek szybkiego wyboru jest na lewej ręce, a inni też to widzą.
 - **11 języków**, zgodnie z językiem gry.
+
+## Menu kołowe
+
+Przytrzymaj **R**, aby otworzyć własne menu kołowe awatara. Pokazuje menu dołączone do awatara, tutaj ubrania, dodatki, ciało i kolory, a także twoje awatary i przywracanie ustawień.
+
+![Menu kołowe](../images/radial-menu.jpg)
 
 ## Wymagania
 
