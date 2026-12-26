@@ -178,6 +178,11 @@ public final class VrcClient {
         changed(hash);
     }
 
+    /** Back to what the avatar brings along. */
+    public static void unset(String hash, String key) {
+        if (values(hash).remove(key) != null) changed(hash);
+    }
+
     /** Picks a menu value the way the avatar's own menu would; a value that is already on goes back to the default. */
     public static void choose(String hash, AvatarModel m, Control c, float value) {
         if (c.id.equals("VRCEmote") && (value == 201 || value == 202)) {

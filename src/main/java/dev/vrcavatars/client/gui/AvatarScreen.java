@@ -5,7 +5,9 @@ import dev.vrcavatars.client.ClientSettings;
 import dev.vrcavatars.client.RadialMenu;
 import dev.vrcavatars.client.VrcClient;
 import dev.vrcavatars.client.render.PlayerAvatar;
+import dev.vrcavatars.client.vr.VrMode;
 import dev.vrcavatars.core.model.AvatarModel;
+import dev.vrcavatars.core.model.BodyHeight;
 import dev.vrcavatars.core.model.AvatarModel.Control;
 import dev.vrcavatars.core.model.AvatarModel.Kind;
 import dev.vrcavatars.core.model.AvatarModel.Option;
@@ -209,18 +211,50 @@ public final class AvatarScreen extends Screen {
         };
     }
 
+    /** Playing on a screen and in VR are two modes with settings of their own; only those of the present one are listed. */
+    private void modes(ClientSettings s) {
+        boolean vr = VrMode.enabled();
+        if (VrMode.present()) {
+            right.rows.add(RowList.choice(Text.of("vrcavatars.mode"), () -> VrMode.enabled() ? "VR" : "Desktop", d -> {
+                if (!VrMode.switchable()) return;
+                VrMode.enable(!VrMode.enabled());
+                fill();
+            }));
+            if (!VrMode.switchable()) right.rows.add(RowList.caption(Text.of("vrcavatars.vr.locked")));
+            else if (vr) right.rows.add((g, f, x, y, w, hover) -> g.drawString(f, Text.fit(f, Text.of(VrMode.running() ? "vrcavatars.vr.running" : "vrcavatars.vr.waiting"), w - 8), x + 4, y + 6, VrMode.running() ? 0xff40c060 : 0xffa0a8b0));
+            right.rows.add(RowList.title(Text.of(vr ? "vrcavatars.vr.title" : "vrcavatars.mode.desktop")));
+        }
+        if (!hash.isEmpty()) {
+            String id = VrcClient.library().id(hash);
+            java.util.function.IntSupplier now = () -> vr ? VrMode.height(id, model()) : BodyHeight.of(values(), model());
+            java.util.function.IntConsumer to = cm -> {
+                if (vr) VrMode.height(id, model(), cm);
+                else if (cm == BodyHeight.own(model())) {
+                    VrcClient.unset(hash, BodyHeight.KEY);
+                    apply();
+                } else set(BodyHeight.KEY, cm);
+            };
+            // the panel is narrow in VR
+            right.rows.add(RowList.slider(() -> (vr ? "" : Text.of("vrcavatars.setting.size") + ": ") + now.getAsInt() + " cm", vr ? 150 : BodyHeight.LEAST, vr ? 220 : BodyHeight.MOST, now::getAsInt, v -> to.accept((int) Math.round(v))));
+            right.rows.add(RowList.button(() -> (now.getAsInt() == BodyHeight.own(model()) ? "\u2714 " : "\u21bb ") + I18n.get("vrcavatars.vr.own", BodyHeight.own(model())), () -> false, b -> to.accept(BodyHeight.own(model()))));
+        }
+        if (vr) right.rows.add(RowList.button(() -> "\u25b6 " + Text.of("vrcavatars.vr.open"), () -> false, b -> minecraft.setScreen(new VrScreen(this))));
+        else right.rows.add(RowList.toggle(Text.of("vrcavatars.setting.arms"), () -> s.firstPersonArms, () -> s.firstPersonArms = !s.firstPersonArms));
+    }
+
+    private AvatarModel model() {
+        return preview == null ? null : preview.instance.model;
+    }
+
     private void settings() {
         ClientSettings s = VrcClient.settings();
+        modes(s);
         right.rows.add(RowList.title(Text.of("vrcavatars.setting.avatar")));
         if (!hash.isEmpty()) {
-            // in VR the height in centimetres counts and this size does nothing: moving it there would only show after leaving VR
-            if (dev.vrcavatars.client.vr.VrMode.running()) right.rows.add(VrScreen.heightRow(""));
-            else right.rows.add(RowList.slider(() -> Text.of("vrcavatars.setting.size") + String.format(java.util.Locale.ROOT, ": %.2f\u00d7", values().getOrDefault(PlayerAvatar.SIZE, 1f)), 0.3f, 3f, () -> values().getOrDefault(PlayerAvatar.SIZE, 1f), v -> set(PlayerAvatar.SIZE, PlayerAvatar.nearNormal((float) v))));
             right.rows.add(RowList.toggle(Text.of("vrcavatars.setting.armor"), () -> values().getOrDefault(PlayerAvatar.ARMOR, 0f) > 0.5f, () -> set(PlayerAvatar.ARMOR, values().getOrDefault(PlayerAvatar.ARMOR, 0f) > 0.5f ? 0 : 1)));
         }
         right.rows.add(RowList.slider(Text.of("vrcavatars.setting.light"), 0, 15, () -> s.avatarLight, v -> s.avatarLight = (float) v));
         right.rows.add(RowList.slider(Text.of("vrcavatars.setting.physics"), 0, 2, () -> s.physics, v -> s.physics = (float) v));
-        right.rows.add(RowList.toggle(Text.of("vrcavatars.setting.arms"), () -> s.firstPersonArms, () -> s.firstPersonArms = !s.firstPersonArms));
         right.rows.add(RowList.toggle(Text.of("vrcavatars.setting.others"), () -> s.showOthers, () -> s.showOthers = !s.showOthers));
         right.rows.add(RowList.toggle(Text.of("vrcavatars.setting.share"), () -> s.share, () -> {
             if (s.share) {
@@ -247,10 +281,6 @@ public final class AvatarScreen extends Screen {
         }));
         if (s.mirrorInMirror) right.rows.add(RowList.toggle(Text.of("vrcavatars.mirror.endless"), () -> s.mirrorEndless, () -> s.mirrorEndless = !s.mirrorEndless));
         right.rows.add(RowList.choice(Text.of("vrcavatars.mirror.distance"), () -> I18n.get("vrcavatars.mirror.blocks", s.mirrorDistance), d -> s.mirrorDistance = Mth.clamp(s.mirrorDistance + 8 * d, 8, 64)));
-        if (dev.vrcavatars.client.vr.VrMode.present()) {
-            right.rows.add(RowList.title(Text.of("vrcavatars.vr.title")));
-            right.rows.add(RowList.button(() -> "\u25b6 " + Text.of("vrcavatars.vr.open") + (dev.vrcavatars.client.vr.VrMode.running() ? " \u2714" : ""), () -> false, b -> minecraft.setScreen(new VrScreen(this))));
-        }
         List<AbstractClientPlayer> near = new ArrayList<>(minecraft.level == null ? List.of() : minecraft.level.players());
         near.removeIf(p -> p == minecraft.player);
         if (!near.isEmpty()) right.rows.add(RowList.title(Text.of("vrcavatars.setting.players")));

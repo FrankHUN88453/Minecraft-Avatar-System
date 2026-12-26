@@ -58,7 +58,7 @@ final class VrSteps {
             cmd.run("gamemode creative");
         });
         step.add("vr_inventory", 60, () -> {
-            VrcClient.set(VrcClient.selected(), dev.vrcavatars.client.render.PlayerAvatar.SIZE, 2.83f);
+            VrcClient.set(VrcClient.selected(), dev.vrcavatars.core.model.BodyHeight.KEY, 300);
             mc.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.level.enabledFeatures(), false));
         });
         step.add("vr_inventory_survival", 60, () -> {
@@ -143,6 +143,13 @@ final class VrSteps {
             VrcClient.settings().vrSitting = false;
             VrMode.sit(false);
         });
+        step.add("", 60, () -> VrMode.enable(false));
+        step.add("desktop_settings", 30, () -> {
+            var a = new dev.vrcavatars.client.gui.AvatarScreen(null);
+            mc.setScreen(a);
+            a.demoSettings(0);
+        });
+        step.add("desktop_settings_done", 5, () -> mc.setScreen(null));
         step.add("vr_sit_down", 40, () -> {
             // the headset is put on while sitting, and nothing was set
             VrMode.enable(false);

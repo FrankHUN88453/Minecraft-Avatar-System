@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "Ugrásanimáció kikapcsolása",
   "vrcavatars.control.left": "Bal kéz",
   "vrcavatars.control.right": "Jobb kéz",
+  "vrcavatars.mode": "Mód",
+  "vrcavatars.mode.desktop": "Desktop mód",
   "vrcavatars.setting.size": "Méret",
   "vrcavatars.setting.armor": "Páncél mutatása",
   "vrcavatars.setting.light": "Fény sötétben",

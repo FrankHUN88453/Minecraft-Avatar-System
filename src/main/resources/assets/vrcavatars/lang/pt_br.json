@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "Sem animação de pulo",
   "vrcavatars.control.left": "Mão esquerda",
   "vrcavatars.control.right": "Mão direita",
+  "vrcavatars.mode": "Modo",
+  "vrcavatars.mode.desktop": "Modo desktop",
   "vrcavatars.setting.size": "Tamanho",
   "vrcavatars.setting.armor": "Mostrar armadura",
   "vrcavatars.setting.light": "Luz no escuro",

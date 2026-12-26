@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "Bez animacji skoku",
   "vrcavatars.control.left": "Lewa ręka",
   "vrcavatars.control.right": "Prawa ręka",
+  "vrcavatars.mode": "Tryb",
+  "vrcavatars.mode.desktop": "Tryb desktop",
   "vrcavatars.setting.size": "Rozmiar",
   "vrcavatars.setting.armor": "Pokaż zbroję",
   "vrcavatars.setting.light": "Światło w ciemności",

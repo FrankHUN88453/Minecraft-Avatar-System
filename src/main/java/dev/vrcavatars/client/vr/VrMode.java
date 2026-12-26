@@ -3,6 +3,8 @@ package dev.vrcavatars.client.vr;
 import dev.vrcavatars.client.ClientSettings;
 import dev.vrcavatars.client.VrcClient;
 import dev.vrcavatars.client.render.PlayerAvatar;
+import dev.vrcavatars.core.model.AvatarModel;
+import dev.vrcavatars.core.model.BodyHeight;
 import dev.vrcavatars.core.vr.VrPose;
 import dev.vrcavatars.net.Network;
 import net.minecraft.client.Minecraft;
@@ -54,18 +56,26 @@ public final class VrMode {
 
     /** The avatar's own height in centimetres, as far as it can be chosen; 180 without an avatar. */
     public static int ownHeight() {
-        var m = VrcClient.myModel();
-        return m == null ? 180 : net.minecraft.util.Mth.clamp(Math.round(m.height * 100), 150, 220);
+        return BodyHeight.own(VrcClient.myModel());
     }
 
     /** Height in VR in centimetres: the avatar's own unless another one was chosen for it. */
     public static int height() {
-        return VrcClient.settings().vrHeights.getOrDefault(avatar(), ownHeight());
+        return height(avatar(), VrcClient.myModel());
     }
 
     public static void height(int cm) {
-        if (cm == ownHeight()) VrcClient.settings().vrHeights.remove(avatar());
-        else VrcClient.settings().vrHeights.put(avatar(), net.minecraft.util.Mth.clamp(cm, 150, 220));
+        height(avatar(), VrcClient.myModel(), cm);
+    }
+
+    /** The same for any avatar, given by its id in the library. */
+    public static int height(String id, AvatarModel m) {
+        return VrcClient.settings().vrHeights.getOrDefault(id, BodyHeight.own(m));
+    }
+
+    public static void height(String id, AvatarModel m, int cm) {
+        if (cm == BodyHeight.own(m)) VrcClient.settings().vrHeights.remove(id);
+        else VrcClient.settings().vrHeights.put(id, net.minecraft.util.Mth.clamp(cm, 150, 220));
     }
 
     /** Where the eyes are at that height, in blocks. */
@@ -76,11 +86,20 @@ public final class VrMode {
 
     /**
      * How much smaller things in the hand are drawn. Vivecraft scales them with the player, so they keep the same proportion to the
-     * body at every height. Blocks would hide half the view at full size; tools shrink less.
+     * body at every height. Whole blocks end up about 13 cm wide, the same as others see them; tools shrink less.
      */
     public static float itemSize(boolean block) {
-        float s = VrcClient.settings().vrItemSize;
-        return (block ? s : (1 + s) / 2) * VivecraftLink.upright() / 1.62f;
+        return (block ? 1.08f * blockSize() : (1 + VrcClient.settings().vrItemSize) / 2) * VivecraftLink.upright() / 1.62f;
+    }
+
+    /** Sticks and torches, which Vivecraft draws much larger than blocks. */
+    public static float stickSize() {
+        return VrcClient.settings().vrItemSize * VivecraftLink.upright() / 1.62f;
+    }
+
+    /** The player's own choice for blocks in VR; 1 is the usual size. */
+    public static float blockSize() {
+        return VrcClient.settings().vrItemSize / 0.6f;
     }
 
     public static boolean switchable() {

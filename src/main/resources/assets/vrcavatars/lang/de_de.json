@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "Keine Sprunganimation",
   "vrcavatars.control.left": "Linke Hand",
   "vrcavatars.control.right": "Rechte Hand",
+  "vrcavatars.mode": "Modus",
+  "vrcavatars.mode.desktop": "Desktop-Modus",
   "vrcavatars.setting.size": "Größe",
   "vrcavatars.setting.armor": "Rüstung zeigen",
   "vrcavatars.setting.light": "Leuchten im Dunkeln",

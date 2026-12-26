@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "Без анимации прыжка",
   "vrcavatars.control.left": "Левая рука",
   "vrcavatars.control.right": "Правая рука",
+  "vrcavatars.mode": "Режим",
+  "vrcavatars.mode.desktop": "Режим экрана",
   "vrcavatars.setting.size": "Размер",
   "vrcavatars.setting.armor": "Показывать броню",
   "vrcavatars.setting.light": "Свечение в темноте",

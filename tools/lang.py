@@ -31,6 +31,8 @@ vrcavatars.control.nowalk|No walking animation|Járásanimáció kikapcsolása|K
 vrcavatars.control.nojump|No jump animation|Ugrásanimáció kikapcsolása|Keine Sprunganimation|Sin animación al saltar|Pas d'animation de saut|Nessuna animazione di salto|Bez animacji skoku|Sem animação de pulo|Без анимации прыжка|ジャンプアニメーションなし|关闭跳跃动画
 vrcavatars.control.left|Left hand|Bal kéz|Linke Hand|Mano izquierda|Main gauche|Mano sinistra|Lewa ręka|Mão esquerda|Левая рука|左手|左手
 vrcavatars.control.right|Right hand|Jobb kéz|Rechte Hand|Mano derecha|Main droite|Mano destra|Prawa ręka|Mão direita|Правая рука|右手|右手
+vrcavatars.mode|Mode|Mód|Modus|Modo|Mode|Modalità|Tryb|Modo|Режим|モード|模式
+vrcavatars.mode.desktop|Desktop mode|Desktop mód|Desktop-Modus|Modo escritorio|Mode bureau|Modalità desktop|Tryb desktop|Modo desktop|Режим экрана|デスクトップモード|桌面模式
 vrcavatars.setting.size|Size|Méret|Größe|Tamaño|Taille|Dimensione|Rozmiar|Tamanho|Размер|サイズ|大小
 vrcavatars.setting.armor|Show armour|Páncél mutatása|Rüstung zeigen|Mostrar armadura|Afficher l'armure|Mostra armatura|Pokaż zbroję|Mostrar armadura|Показывать броню|防具を表示|显示盔甲
 vrcavatars.setting.light|Glow in the dark|Fény sötétben|Leuchten im Dunkeln|Luz en la oscuridad|Lueur dans le noir|Luce al buio|Światło w ciemności|Luz no escuro|Свечение в темноте|暗所での明るさ|黑暗中的亮度

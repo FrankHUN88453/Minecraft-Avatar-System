@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "关闭跳跃动画",
   "vrcavatars.control.left": "左手",
   "vrcavatars.control.right": "右手",
+  "vrcavatars.mode": "模式",
+  "vrcavatars.mode.desktop": "桌面模式",
   "vrcavatars.setting.size": "大小",
   "vrcavatars.setting.armor": "显示盔甲",
   "vrcavatars.setting.light": "黑暗中的亮度",

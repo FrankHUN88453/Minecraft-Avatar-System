@@ -19,7 +19,8 @@ abstract class VrItemSizeMixin {
     @Inject(method = "applyFirstPersonItemTransforms", at = @At("HEAD"), remap = false, require = 0)
     private static void vrcavatars$size(PoseStack ps, @Coerce Enum<?> type, boolean main, AbstractClientPlayer player, float equipped, float pt, ItemStack stack, InteractionHand hand, CallbackInfo ci) {
         float s = switch (type.name()) {
-            case "BLOCK_3D", "BLOCK_STICK", "BLOCK_ITEM" -> VrMode.itemSize(true);
+            case "BLOCK_3D", "BLOCK_ITEM" -> VrMode.itemSize(true);
+            case "BLOCK_STICK" -> VrMode.stickSize();
             // these have to match where the hands really are
             case "BOW_SEATED", "BOW_ROOMSCALE", "BOW_ROOMSCALE_DRAWING", "CROSSBOW", "TELESCOPE", "MAP", "SHIELD" -> 1;
             default -> VrMode.itemSize(false);

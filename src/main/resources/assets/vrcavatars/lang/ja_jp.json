@@ -28,6 +28,8 @@
   "vrcavatars.control.nojump": "ジャンプアニメーションなし",
   "vrcavatars.control.left": "左手",
   "vrcavatars.control.right": "右手",
+  "vrcavatars.mode": "モード",
+  "vrcavatars.mode.desktop": "デスクトップモード",
   "vrcavatars.setting.size": "サイズ",
   "vrcavatars.setting.armor": "防具を表示",
   "vrcavatars.setting.light": "暗所での明るさ",

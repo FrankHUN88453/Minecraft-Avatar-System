@@ -94,12 +94,12 @@ public final class SelfTest {
             cmd("gamemode survival");
         });
         step("inventory_big", 40, () -> {
-            set(dev.vrcavatars.client.render.PlayerAvatar.SIZE, 2.83f);
+            set(dev.vrcavatars.core.model.BodyHeight.KEY, 300);
             mc.setScreen(new InventoryScreen(mc.player));
         });
         step("", 1, () -> {
             mc.setScreen(null);
-            set(dev.vrcavatars.client.render.PlayerAvatar.SIZE, 1);
+            VrcClient.unset(VrcClient.selected(), dev.vrcavatars.core.model.BodyHeight.KEY);
             cmd("gamemode creative");
         });
         step("inventory", 30, () -> mc.setScreen(new InventoryScreen(mc.player)));
@@ -140,6 +140,12 @@ public final class SelfTest {
             cmd("item replace entity @s weapon.mainhand with minecraft:diamond_sword");
             cmd("item replace entity @s weapon.offhand with minecraft:shield");
         });
+        step("block_out", 25, () -> {
+            cmd("item replace entity @s weapon.mainhand with minecraft:oak_planks");
+            cmd("item replace entity @s weapon.offhand with minecraft:glass_pane");
+        });
+        step("block_in", 25, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+        step("", 5, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
         step("walk", 25, () -> mc.options.keyUp.setDown(true));
         step("sneak", 25, () -> {
             mc.options.keyUp.setDown(false);

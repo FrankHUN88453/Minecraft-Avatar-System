@@ -37,7 +37,7 @@ import java.util.Map;
 
 /** An avatar worn by a player, or shown in a menu. */
 public final class PlayerAvatar {
-    public static final String SIZE = "size", ARMOR = "armor", PLAY = "play";
+    public static final String ARMOR = "armor", PLAY = "play";
 
     /** Height in blocks that fits the inventory's frame, ears included. */
     private static final float FRAME = 2.05f;
@@ -100,15 +100,9 @@ public final class PlayerAvatar {
         return values;
     }
 
-    /** Makes the normal size easy to hit on the slider. */
-    public static float nearNormal(float size) {
-        return Math.abs(size - 1) < 0.06f ? 1 : size;
-    }
-
     public float scale() {
         if (vrScale > 0) return vrScale;
-        // a little above the vanilla eye level: animal heads and ears otherwise make the body look small
-        return Mth.clamp(values.getOrDefault(SIZE, 1f), 0.3f, 3f) * 1.78f / instance.model.eye;
+        return dev.vrcavatars.core.model.BodyHeight.scale(values, instance.model);
     }
 
     private void animate(HumanPose p, boolean still, float time) {
@@ -360,6 +354,14 @@ public final class PlayerAvatar {
         return at;
     }
 
+    /** Minecraft shows blocks in other people's hands far larger than in one's own; the factor that makes both alike. */
+    private static float outside(AbstractClientPlayer e, ItemStack stack, boolean vr) {
+        if (!(stack.getItem() instanceof net.minecraft.world.item.BlockItem)) return 1;
+        if (!vr) return 0.62f;
+        boolean cube = Minecraft.getInstance().getItemRenderer().getModel(stack, e.level(), e, 0).isGui3d();
+        return (cube ? 0.35f : 0.5f) * (e == Minecraft.getInstance().player ? VrMode.blockSize() : 1);
+    }
+
     private void item(AbstractClientPlayer e, HumanoidArm arm, float s, PoseStack ps, MultiBufferSource buffers, int light, VrPose v) {
         ItemStack stack = held(e, arm, v);
         boolean left = arm == HumanoidArm.LEFT;
@@ -377,8 +379,8 @@ public final class PlayerAvatar {
         ps.translate(at.x, at.y, at.z);
         // to the frame of a vanilla arm: Y runs down the arm, Z points backwards
         ps.mulPose(hand.rotateZ(left ? Mth.HALF_PI : -Mth.HALF_PI).rotateX(Mth.PI));
-        // in VR things grow with the player, elsewhere they keep the size Minecraft gives them
-        float size = vrScale > 0 ? s * instance.model.height / 1.8f : 1;
+        // things grow with the player, and blocks look as large from outside as they do in the player's own view
+        float size = s * instance.model.height / 1.8f * outside(e, stack, v != null);
         ps.scale(size / s, size / s, size / s);
         var renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
         if (arrow) {
